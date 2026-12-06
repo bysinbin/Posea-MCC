@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posea Monitor Control Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="chassis-root" class="chassis-root">
+    <!-- Custom Futuristic Notched Posea Neon Chassis SVG -->
+    <svg class="chassis-svg" viewBox="0 0 1060 650" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="chassisBg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#071024" stop-opacity="0.97" />
+          <stop offset="48%" stop-color="#0B132B" stop-opacity="0.97" />
+          <stop offset="100%" stop-color="#130E30" stop-opacity="0.97" />
+        </linearGradient>
+
+        <radialGradient id="cyanBloom" cx="14%" cy="18%" r="48%">
+          <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.16" />
+          <stop offset="55%" stop-color="#1D4ED8" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="violetBloom" cx="85%" cy="82%" r="52%">
+          <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.18" />
+          <stop offset="55%" stop-color="#6366F1" stop-opacity="0.07" />
+          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="neonRim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00E5FF" />
+          <stop offset="35%" stop-color="#60A5FA" />
+          <stop offset="52%" stop-color="#A855F7" />
+          <stop offset="78%" stop-color="#38BDF8" />
+          <stop offset="100%" stop-color="#8B5CF6" />
+        </linearGradient>
+
+        <linearGradient id="topHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.2" />
+          <stop offset="32%" stop-color="#22D3EE" stop-opacity="0.95" />
+          <stop offset="50%" stop-color="#C084FC" stop-opacity="1" />
+          <stop offset="68%" stop-color="#22D3EE" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.25" />
+        </linearGradient>
+
+        <filter id="rimGlow" x="-8%" y="-8%" width="116%" height="116%">
+          <feGaussianBlur stdDeviation="4.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <clipPath id="chassisClip">
+          <path d="
+            M 30 22
+            L 442 22
+            C 462 22, 472 30, 486 48
+            L 504 70
+            C 514 82, 546 82, 556 70
+            L 574 48
+            C 588 30, 598 22, 618 22
+            L 1030 22
+            Q 1044 22, 1044 36
+            L 1036 566
+            Q 1035 580, 1020 580
+            L 764 580
+            C 744 580, 734 588, 720 606
+            L 708 622
+            C 698 634, 686 636, 668 636
+            L 392 636
+            C 374 636, 362 634, 352 622
+            L 340 606
+            C 326 588, 316 580, 296 580
+            L 40 580
+            Q 25 580, 24 566
+            L 16 36
+            Q 16 22, 30 22 Z" />
+        </clipPath>
+      </defs>
+
+      <!-- Main chassis fill & atmospheric blooms -->
+      <g clip-path="url(#chassisClip)">
+        <rect x="0" y="0" width="1060" height="650" fill="url(#chassisBg)" />
+        <rect x="0" y="0" width="1060" height="650" fill="url(#cyanBloom)" />
+        <rect x="0" y="0" width="1060" height="650" fill="url(#violetBloom)" />
+        <!-- Subtle top specular sheen -->
+        <ellipse cx="530" cy="40" rx="440" ry="70" fill="#00E5FF" fill-opacity="0.035" />
+      </g>
+
+      <!-- Outer Neon Border Silhouette -->
+      <path class="chassis-rim-outer" filter="url(#rimGlow)" fill="none" stroke="url(#neonRim)" stroke-width="1.65" stroke-opacity="0.88" d="
+        M 30 22
+        L 442 22
+        C 462 22, 472 30, 486 48
+        L 504 70
+        C 514 82, 546 82, 556 70
+        L 574 48
+        C 588 30, 598 22, 618 22
+        L 1030 22
+        Q 1044 22, 1044 36
+        L 1036 566
+        Q 1035 580, 1020 580
+        L 764 580
+        C 744 580, 734 588, 720 606
+        L 708 622
+        C 698 634, 686 636, 668 636
+        L 392 636
+        C 374 636, 362 634, 352 622
+        L 340 606
+        C 326 588, 316 580, 296 580
+        L 40 580
+        Q 25 580, 24 566
+        L 16 36
+        Q 16 22, 30 22 Z" />
+
+      <!-- Bright top-edge accent trace -->
+      <path fill="none" stroke="url(#topHighlight)" stroke-width="2" stroke-linecap="round" d="
+        M 210 22 L 442 22 C 462 22, 472 30, 486 48 L 504 70 C 514 82, 546 82, 556 70 L 574 48 C 588 30, 598 22, 618 22 L 850 22" />
+
+      <!-- Bottom dock shelf glow trace -->
+      <path fill="none" stroke="url(#topHighlight)" stroke-width="1.8" stroke-opacity="0.7" d="
+        M 275 580 L 296 580 C 316 580, 326 588, 340 606 L 352 622 C 362 634, 374 636, 392 636 L 668 636 C 686 636, 698 634, 708 622 L 720 606 C 734 588, 744 580, 764 580 L 785 580" />
+    </svg>
+
+    <!-- Center Floating Posea Emblem (in Top Notch) -->
+    <div class="posea-emblem" data-tauri-drag-region title="Posea Monitor Control Center">
+      <svg viewBox="0 0 64 64" class="emblem-svg">
+        <defs>
+          <linearGradient id="poseaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22F2FF" />
+            <stop offset="52%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#A855F7" />
+          </linearGradient>
+          <filter id="emblemGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.5" result="g" />
+            <feMerge>
+              <feMergeNode in="g" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#emblemGlow)">
+          <!-- Left sharp crest blade -->
+          <polygon points="14,12 27,19 27,54 18,44" fill="url(#poseaGrad)" />
+          <!-- Right stylized P wing blade -->
+          <polygon points="31,10 53,20 50,36 31,38 31,29 43,28 44,23 31,18" fill="url(#poseaGrad)" />
+          <!-- Lower accent fin -->
+          <polygon points="31,42 42,42 31,54" fill="#00E5FF" fill-opacity="0.72" />
+        </g>
+      </svg>
+    </div>
+    <span class="brand-tag" data-tauri-drag-region>POSEA MCC</span>
+
+    <!-- Top Header & Navigation Bar -->
+    <header class="top-bar" data-tauri-drag-region>
+      <nav class="nav-tabs" aria-label="Main Tabs">
+        <button class="nav-tab active" data-tab="settings" id="tab-btn-settings">
+          <span>Screen Settings</span>
+        </button>
+        <button class="nav-tab" data-tab="split" id="tab-btn-split">
+          <span>Screen Split</span>
+        </button>
+        <button class="nav-tab" data-tab="extra" id="tab-btn-extra">
+          <span>Extra DDC</span>
+        </button>
+      </nav>
+
+      <div class="header-spacer" data-tauri-drag-region></div>
+
+      <div class="header-actions">
+        <span class="hdr-badge hidden" id="hdr-badge" title="Windows HDR is ON — LG monitors lock Contrast/Black Stabilizer and may use chroma subsampling over HDMI 2.0. Press Win+Alt+B to toggle SDR.">HDR ON</span>
+
+        <button class="icon-btn" id="btn-identify" title="Identify Monitor">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 3l14 7-6 2-2 6-6-15z" />
+            <path d="M12 2v2M19 5l-1.5 1.5M21 12h-2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="pill-59-btn" id="btn-5-9" title="Run 5 : 9 mode">
+          <span>5:9</span>
+        </button>
+
+        <button class="icon-btn" id="btn-refresh" title="Sync from Monitor (DDC/CI)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+
+        <span class="header-divider"></span>
+
+        <button class="icon-btn" id="btn-help" title="Help &amp; Shortcuts">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <circle cx="12" cy="17.5" r="0.8" fill="currentColor" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-prefs" title="Settings &amp; VCP Diagnostics">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+
+        <div class="win-controls">
+          <button class="win-btn" id="btn-minimize" title="Minimize">
+            <svg viewBox="0 0 14 14" width="12" height="12"><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.5" /></svg>
+          </button>
+          <button class="win-btn win-close" id="btn-close" title="Close">
+            <svg viewBox="0 0 14 14" width="12" height="12"><line x1="2.5" y1="2.5" x2="11.5" y2="11.5" stroke="currentColor" stroke-width="1.5" /><line x1="11.5" y1="2.5" x2="2.5" y2="11.5" stroke="currentColor" stroke-width="1.5" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Orientation Revert Safety Banner -->
+    <div class="revert-banner hidden" id="revert-banner">
+      <span id="revert-msg">Display orientation changed. Keep this configuration? (<strong id="revert-timer">15</strong>s)</span>
+      <div class="revert-actions">
+        <button class="btn-neon-sm" id="btn-keep-orient">Keep Changes</button>
+        <button class="btn-ghost-sm" id="btn-revert-orient">Revert</button>
+      </div>
+    </div>
+
+    <!-- Main Tab Panels -->
+    <main class="main-content">
+      <!-- TAB 1: SCREEN SETTINGS -->
+      <section class="tab-panel active" id="panel-settings">
+        <aside class="mode-sidebar" id="mode-sidebar">
+          <!-- Populated dynamically by app.js -->
+        </aside>
+
+        <div class="settings-columns">
+          <!-- BASIC COLUMN -->
+          <div class="settings-col">
+            <div class="col-header">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="2.5" y="4" width="19" height="13" rx="2" />
+                <line x1="8" y1="20" x2="16" y2="20" />
+                <line x1="12" y1="17" x2="12" y2="20" />
+              </svg>
+              <span>BASIC</span>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="slider-brightness">Brightness</label>
+                <span class="vcp-tag">VCP 0x10</span>
+              </div>
+              <div class="posea-slider-wrap">
+                <div class="slider-track-bg">
+                  <div class="slider-track-fill" id="fill-brightness" style="width: 50%"></div>
+                  <div class="slider-caret" id="caret-brightness" style="left: 50%"></div>
+                </div>
+                <input type="range" id="slider-brightness" class="posea-range" min="0" max="100" value="50" />
+              </div>
+              <div class="slider-readout" id="val-brightness">--</div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="slider-contrast">Contrast</label>
+                <span class="vcp-tag">VCP 0x12</span>
+              </div>
+              <div class="posea-slider-wrap">
+                <div class="slider-track-bg">
+                  <div class="slider-track-fill" id="fill-contrast" style="width: 50%"></div>
+                  <div class="slider-caret" id="caret-contrast" style="left: 50%"></div>
+                </div>
+                <input type="range" id="slider-contrast" class="posea-range" min="0" max="100" value="50" />
+              </div>
+              <div class="slider-readout" id="val-contrast">--</div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label>Display Orientation</label>
+                <span class="vcp-tag">Win32</span>
+              </div>
+              <div class="orientation-bar" id="orientation-bar">
+                <button class="orient-btn active" data-deg="0">0</button>
+                <span class="orient-sep"></span>
+                <button class="orient-btn" data-deg="90">90</button>
+                <span class="orient-sep"></span>
+                <button class="orient-btn" data-deg="180">180</button>
+                <span class="orient-sep"></span>
+                <button class="orient-btn" data-deg="270">270</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GAME COLUMN -->
+          <div class="settings-col">
+            <div class="col-header">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="7" width="19" height="10" rx="5" />
+                <line x1="7" y1="12" x2="11" y2="12" />
+                <line x1="9" y1="10" x2="9" y2="14" />
+                <circle cx="15.5" cy="11" r="0.8" fill="currentColor" />
+                <circle cx="17.5" cy="13" r="0.8" fill="currentColor" />
+              </svg>
+              <span>GAME</span>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="select-response-time">Response Time</label>
+                <span class="vcp-tag">VCP 0xF7</span>
+              </div>
+              <div class="posea-select-wrap">
+                <select id="select-response-time" class="posea-select"></select>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="select-adaptive-sync">
+                  Adaptive-Sync / VRR
+                  <span class="sub-label">(FreeSync / G-Sync Compatible)</span>
+                </label>
+                <span class="vcp-tag guard-tag" title="Requires confirmation — briefly resets display link">Safe · 0xF8</span>
+              </div>
+              <div class="posea-select-wrap">
+                <select id="select-adaptive-sync" class="posea-select"></select>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="slider-black-stab">Black Stabilizer</label>
+                <span class="vcp-tag">VCP 0xF9</span>
+              </div>
+              <div class="posea-slider-wrap">
+                <div class="slider-track-bg">
+                  <div class="slider-track-fill" id="fill-black-stab" style="width: 50%"></div>
+                  <div class="slider-caret" id="caret-black-stab" style="left: 50%"></div>
+                </div>
+                <input type="range" id="slider-black-stab" class="posea-range" min="0" max="100" step="5" value="50" />
+              </div>
+              <div class="slider-readout" id="val-black-stab">--</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCREEN SPLIT -->
+      <section class="tab-panel" id="panel-split">
+        <div class="split-workspace">
+          <div class="split-presets-area">
+            <div class="split-row-top">
+              <div class="split-group">
+                <div class="split-group-title">Full screen</div>
+                <div class="split-icons-row" id="split-group-full"></div>
+              </div>
+              <div class="split-group split-group-pip">
+                <div class="split-group-title">PIP</div>
+                <div class="split-icons-grid-2x2" id="split-group-pip"></div>
+              </div>
+            </div>
+
+            <div class="split-group">
+              <div class="split-group-title">2-Screen Split</div>
+              <div class="split-icons-row" id="split-group-2"></div>
+            </div>
+
+            <div class="split-group">
+              <div class="split-group-title">3-Screen Split</div>
+              <div class="split-icons-row" id="split-group-3"></div>
+            </div>
+
+            <div class="split-row-bottom">
+              <div class="split-group">
+                <div class="split-group-title">4-Screen Split</div>
+                <div class="split-icons-row" id="split-group-4"></div>
+              </div>
+              <div class="split-group">
+                <div class="split-group-title">6, 8 Screen Split</div>
+                <div class="split-icons-row" id="split-group-6_8"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="split-side-panel">
+            <div class="monitor-preview-frame">
+              <div class="monitor-preview-screen" id="split-preview-screen">
+                <!-- Interactive dashed preview zones -->
+              </div>
+              <div class="monitor-preview-stand"></div>
+              <div class="monitor-preview-base"></div>
+            </div>
+
+            <div class="split-zone-assign" id="split-zone-assign">
+              <span class="zone-hint">Click any layout to arrange windows, click a zone above to assign one app, or <strong>drag any window</strong> to snap live.</span>
+            </div>
+
+            <p class="split-desc">
+              Save applications to designated screen split areas on the selected monitor. Apply them anytime or automatically launch them at startup.
+            </p>
+
+            <div class="split-side-btns">
+              <button class="btn-outline-wide" id="btn-auto-arrange">Auto-Arrange Open Windows</button>
+              <button class="btn-neon-wide" id="btn-app-position">Application Position</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: EXTRA DDC -->
+      <section class="tab-panel" id="panel-extra">
+        <div class="extra-columns">
+          <!-- AUDIO & INPUT -->
+          <div class="extra-col">
+            <div class="col-header">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span>AUDIO &amp; INPUT</span>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="slider-volume">Speaker Volume</label>
+                <button class="mute-pill" id="btn-mute" title="Toggle Monitor Mute (0x8D)">
+                  <span id="mute-label">Unmuted</span>
+                </button>
+              </div>
+              <div class="posea-slider-wrap">
+                <div class="slider-track-bg">
+                  <div class="slider-track-fill" id="fill-volume" style="width: 20%"></div>
+                  <div class="slider-caret" id="caret-volume" style="left: 20%"></div>
+                </div>
+                <input type="range" id="slider-volume" class="posea-range" min="0" max="100" value="20" />
+              </div>
+              <div class="slider-readout" id="val-volume">--</div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label>Input Source</label>
+                <span class="vcp-tag guard-tag" title="Requires confirmation before switching display input">Safe · 0x60</span>
+              </div>
+              <div class="input-pills" id="input-pills"></div>
+            </div>
+
+            <div class="extra-grid-2">
+              <div class="control-block">
+                <div class="control-label-row">
+                  <label for="select-aspect">Aspect Ratio</label>
+                  <span class="vcp-tag">0xF5</span>
+                </div>
+                <div class="posea-select-wrap">
+                  <select id="select-aspect" class="posea-select"></select>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <div class="control-label-row">
+                  <label for="select-energy">Smart Energy Saving</label>
+                  <span class="vcp-tag">0xF6</span>
+                </div>
+                <div class="posea-select-wrap">
+                  <select id="select-energy" class="posea-select"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLOR & RGB GAIN -->
+          <div class="extra-col">
+            <div class="col-header">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8.5" r="4.5" />
+                <circle cx="8.5" cy="14.5" r="4.5" />
+                <circle cx="15.5" cy="14.5" r="4.5" />
+              </svg>
+              <span>COLOR &amp; PANEL</span>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="select-color-temp">Color Temperature</label>
+                <span class="vcp-tag">Safe GPU LUT</span>
+              </div>
+              <div class="posea-select-wrap">
+                <select id="select-color-temp" class="posea-select"></select>
+              </div>
+            </div>
+
+            <div class="rgb-stack">
+              <div class="control-label-row" style="margin-bottom:2px;">
+                <label style="font-size:12.5px;color:#9dc0eb;">RGB Channel Balance</label>
+                <span class="vcp-tag">GPU LUT · 60fps</span>
+              </div>
+              <div class="rgb-row">
+                <span class="rgb-label rgb-r">R</span>
+                <div class="posea-slider-wrap">
+                  <div class="slider-track-bg">
+                    <div class="slider-track-fill fill-red" id="fill-red" style="width: 50%"></div>
+                  </div>
+                  <input type="range" id="slider-red" class="posea-range" min="0" max="100" value="50" />
+                </div>
+                <span class="rgb-val" id="val-red">50</span>
+              </div>
+
+              <div class="rgb-row">
+                <span class="rgb-label rgb-g">G</span>
+                <div class="posea-slider-wrap">
+                  <div class="slider-track-bg">
+                    <div class="slider-track-fill fill-green" id="fill-green" style="width: 50%"></div>
+                  </div>
+                  <input type="range" id="slider-green" class="posea-range" min="0" max="100" value="50" />
+                </div>
+                <span class="rgb-val" id="val-green">50</span>
+              </div>
+
+              <div class="rgb-row">
+                <span class="rgb-label rgb-b">B</span>
+                <div class="posea-slider-wrap">
+                  <div class="slider-track-bg">
+                    <div class="slider-track-fill fill-blue" id="fill-blue" style="width: 50%"></div>
+                  </div>
+                  <input type="range" id="slider-blue" class="posea-range" min="0" max="100" value="50" />
+                </div>
+                <span class="rgb-val" id="val-blue">50</span>
+              </div>
+            </div>
+
+            <div class="extra-footer-actions">
+              <button class="btn-outline-sm" id="btn-reset-rgb">Reset RGB (50 / 50 / 50)</button>
+              <button class="btn-danger-sm" id="btn-standby">Monitor Standby (0xD6)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Monitor Dock (4 Slots matching LG OSC notch) -->
+    <footer class="monitor-dock" id="monitor-dock">
+      <!-- Populated dynamically with up to 4 monitor slots -->
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast"></div>
+
+    <!-- MODAL: APPLICATION POSITION -->
+    <div class="modal-backdrop hidden" id="modal-app-pos">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <h3>Application Position Manager</h3>
+          <button class="modal-close" data-close="modal-app-pos">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="app-pos-form">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label>Pick Running Application</label>
+                <select id="ap-running-pick" class="posea-select"></select>
+              </div>
+              <div class="form-field">
+                <label>App Display Name</label>
+                <input type="text" id="ap-name" class="posea-input" placeholder="e.g. Chrome" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Executable Path (.exe)</label>
+              <input type="text" id="ap-exe" class="posea-input" placeholder="C:\Program Files\..." />
+            </div>
+            <div class="form-row-3">
+              <div class="form-field">
+                <label>Split Layout</label>
+                <select id="ap-layout" class="posea-select"></select>
+              </div>
+              <div class="form-field">
+                <label>Target Zone #</label>
+                <select id="ap-zone" class="posea-select"></select>
+              </div>
+              <div class="form-field checkbox-field">
+                <label class="toggle-check">
+                  <input type="checkbox" id="ap-autolaunch" checked />
+                  <span>Auto-launch if closed</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-neon-sm" id="btn-ap-add">Save Rule</button>
+              <button class="btn-outline-sm" id="btn-ap-apply-now">Apply Saved Positions Now</button>
+            </div>
+          </div>
+
+          <div class="ap-rules-list" id="ap-rules-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: SETTINGS & VCP DIAGNOSTICS -->
+    <div class="modal-backdrop hidden" id="modal-prefs">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <div class="modal-tabs">
+            <button class="modal-tab active" data-mtab="general">Settings</button>
+            <button class="modal-tab" data-mtab="vcp">DDC/CI Diagnostics &amp; Calibration</button>
+          </div>
+          <button class="modal-close" data-close="modal-prefs">&times;</button>
+        </div>
+        <div class="modal-body">
+          <!-- General Settings -->
+          <div class="mtab-pane active" id="mtab-general">
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Minimize to System Tray on Close</div>
+                <div class="pref-desc">Keep Posea MCC running quietly in the Windows notification area.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="pref-min-tray" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Launch on Windows Startup</div>
+                <div class="pref-desc">Start minimized to tray when signing into Windows and restore saved Application Positions.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="pref-startup" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Auto-Arrange Windows on Split Click</div>
+                <div class="pref-desc">Automatically place currently open windows into zones when selecting a Screen Split preset.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="pref-auto-arrange" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Live Drag-to-Snap (Screen Split)</div>
+                <div class="pref-desc">Dragging any window while a Screen Split layout is active displays glowing drop zones automatically.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="pref-drag-snap" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Require Shift Key for Drag-to-Snap</div>
+                <div class="pref-desc">Enable this if you only want Screen Split drop zones to appear while holding Shift.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="pref-shift-snap" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="pref-footer">
+              <button class="btn-neon-sm" id="btn-save-prefs">Save Settings</button>
+              <button class="btn-danger-sm" id="btn-quit-app">Quit Posea MCC</button>
+            </div>
+          </div>
+
+          <!-- VCP Diagnostics & Calibration -->
+          <div class="mtab-pane" id="mtab-vcp">
+            <div class="diag-meta" id="diag-meta"></div>
+            <div class="diag-caps-box">
+              <div class="diag-caps-title">DDC/CI Capabilities String</div>
+              <code id="diag-caps-raw">--</code>
+            </div>
+
+            <div class="diag-tools-row">
+              <button class="btn-neon-sm" id="btn-diag-refresh">Read All VCP Registers</button>
+              <button class="btn-outline-sm" id="btn-detect-mode">Detect Current OSD Mode (0x15)</button>
+              <div class="raw-vcp-box">
+                <input type="text" id="raw-vcp-code" class="posea-input-xs" placeholder="0x15" value="0x15" />
+                <input type="number" id="raw-vcp-val" class="posea-input-xs" placeholder="Val" value="11" />
+                <button class="btn-outline-sm" id="btn-raw-vcp-send">Write VCP</button>
+              </div>
+            </div>
+
+            <div class="diag-split-grid">
+              <div class="diag-table-wrap">
+                <table class="diag-table">
+                  <thead>
+                    <tr><th>VCP</th><th>Feature</th><th>Current</th><th>Max</th></tr>
+                  </thead>
+                  <tbody id="diag-tbody"></tbody>
+                </table>
+              </div>
+              <div class="diag-modes-wrap">
+                <div class="diag-caps-title">Picture Mode VCP 0x15 Mapping</div>
+                <div id="diag-mode-overrides" class="mode-override-list"></div>
+                <button class="btn-neon-sm" id="btn-save-mode-map" style="margin-top:8px;width:100%;">Save Mode Mapping</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: SAFETY CONFIRMATION -->
+    <div class="modal-backdrop hidden" id="modal-confirm">
+      <div class="modal-card modal-confirm-card">
+        <div class="modal-header">
+          <h3 id="confirm-title">Confirm Hardware Action</h3>
+          <button class="modal-close" id="btn-confirm-x">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="confirm-msg" id="confirm-msg"></p>
+          <div class="confirm-actions">
+            <button class="btn-outline-sm" id="btn-confirm-cancel">Cancel</button>
+            <button class="btn-neon-sm" id="btn-confirm-ok">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: HELP -->
+    <div class="modal-backdrop hidden" id="modal-help">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Posea Monitor Control Center — Quick Guide</h3>
+          <button class="modal-close" data-close="modal-help">&times;</button>
+        </div>
+        <div class="modal-body help-body">
+          <p><strong>Hardware DDC/CI Control:</strong> Brightness, Contrast, Picture Modes, Response Time, Adaptive-Sync, Black Stabilizer, Audio Volume, RGB Gain, and Input Source communicate directly with your LG monitor via native Windows <code>dxva2.dll</code>.</p>
+          <p><strong>Screen Split &amp; PIP:</strong> Pick any layout from the Screen Split tab. Hold <code>Shift</code> while dragging any desktop window to trigger the live glowing neon zone overlay, or click any zone in the monitor preview to assign an open window directly.</p>
+          <p><strong>5:9 Ultrawide Mode:</strong> Click <code>5:9</code> in the top bar to open a right-side floating window switcher dock tailored for 21:9 ultrawide displays. Clicking any card snaps that app straight into the left 16:9 workspace.</p>
+          <p><strong>System Tray:</strong> Right-click the Posea icon in the Windows tray for instant Monitor Selection, Display Orientation, Screen Split, and 5:9 Mode toggling.</p>
+          <p class="help-muted">Tip: If a Picture Mode (e.g. Vivid or Standard) uses a different code on your monitor firmware, open ⚙ Settings &rarr; DDC/CI Diagnostics &amp; Calibration to detect and customize VCP 0x15 values.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

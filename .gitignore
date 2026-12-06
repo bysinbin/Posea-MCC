@@ -1,0 +1,14 @@
+# Rust / Cargo build outputs
+/target/
+/gen/
+**/*.rs.bk
+*.pdb
+
+# OS / Editor / Temp files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+scratch_*.txt
+t_out.txt
+t_err.txt

@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: #edf4ff;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+.dock-shell {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(7, 13, 30, 0.96) 0%, rgba(12, 16, 42, 0.96) 100%);
+  border-left: 1.5px solid rgba(0, 229, 255, 0.55);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.6), inset 1px 0 18px rgba(0, 229, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+  background: rgba(11, 20, 46, 0.72);
+}
+
+.dock-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  color: #b7d2f8;
+}
+
+.dock-brand strong {
+  color: #00e5ff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+}
+
+.dock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00e5ff, #a855f7);
+  box-shadow: 0 0 10px #00e5ff;
+}
+
+.dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dock-btn {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(139, 92, 246, 0.3));
+  border: 1px solid rgba(0, 229, 255, 0.6);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dock-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.4), rgba(139, 92, 246, 0.5));
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+}
+
+.dock-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(96, 165, 250, 0.26);
+  background: rgba(13, 23, 52, 0.8);
+  color: #b5cbe9;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dock-icon-btn:hover {
+  border-color: #00e5ff;
+  color: #fff;
+}
+
+.dock-close:hover {
+  background: rgba(244, 63, 94, 0.3);
+  border-color: #fb7185;
+  color: #fff;
+}
+
+.dock-subbar {
+  font-size: 11px;
+  color: #7c96bd;
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.12);
+}
+
+.dock-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dock-card {
+  flex-shrink: 0;
+  background: rgba(11, 20, 46, 0.82);
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  border-radius: 9px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dock-card:hover {
+  border-color: #00e5ff;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.dock-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 250px;
+  background: #050a18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.dock-thumb-wrap .dock-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.dock-card.is-minimized .dock-thumb-img {
+  opacity: 0.78;
+}
+
+.dock-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 42%, rgba(0, 229, 255, 0.12), rgba(7, 13, 30, 0.96) 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #8eaad4;
+  font-size: 12px;
+}
+
+.dock-placeholder-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.35));
+}
+
+.dock-placeholder-monogram {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.24), rgba(139, 92, 246, 0.32));
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  color: #e6f6ff;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dock-placeholder-label {
+  color: #8aa7d4;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.dock-min-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  background: rgba(139, 92, 246, 0.28);
+  border: 1px solid rgba(192, 132, 252, 0.65);
+  color: #ede9fe;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.dock-exe-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: rgba(7, 13, 30, 0.85);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  color: #7dd3fc;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.dock-card-title {
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #dceaff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-top: 1px solid rgba(96, 165, 250, 0.14);
+}
+
+.dock-card-title span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-title-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.dock-empty {
+  text-align: center;
+  color: #7b93ba;
+  font-size: 12.5px;
+  padding: 36px 12px;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.32);
+  border-radius: 99px;
+}

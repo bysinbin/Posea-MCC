@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posea 5:9 Side Dock</title>
+  <link rel="stylesheet" href="dock.css" />
+</head>
+<body>
+  <div class="dock-shell">
+    <header class="dock-header">
+      <div class="dock-brand">
+        <span class="dock-dot"></span>
+        <span>POSEA <strong>5:9</strong></span>
+      </div>
+      <div class="dock-actions">
+        <button class="dock-btn" id="btn-snap-active" title="Snap active window to 16:9 area">16:9 Snap</button>
+        <button class="dock-icon-btn" id="btn-dock-refresh" title="Refresh Window Previews">&#x21bb;</button>
+        <button class="dock-icon-btn dock-close" id="btn-dock-close" title="Exit 5:9 Mode">&times;</button>
+      </div>
+    </header>
+
+    <div class="dock-subbar">
+      Click any window to focus &amp; snap into the left 16:9 workspace
+    </div>
+
+    <main class="dock-list" id="dock-list">
+      <div class="dock-empty">Scanning open windows...</div>
+    </main>
+  </div>
+  <script src="dock.js"></script>
+</body>
+</html>

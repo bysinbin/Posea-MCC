@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Posea Zone Overlay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    }
+    #overlay-root {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+    .zone-box {
+      position: absolute;
+      border: 2px dashed rgba(0, 229, 255, 0.72);
+      background: rgba(7, 15, 38, 0.24);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.12);
+    }
+    .zone-box.pip {
+      border-color: rgba(168, 85, 247, 0.85);
+      background: rgba(24, 14, 52, 0.38);
+      z-index: 4;
+    }
+    .zone-box.active {
+      border-style: solid;
+      border-width: 3px;
+      border-color: #00e5ff;
+      background: rgba(0, 229, 255, 0.22);
+      box-shadow: 0 0 36px rgba(0, 229, 255, 0.55), inset 0 0 34px rgba(139, 92, 246, 0.35);
+    }
+    .zone-num {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(7, 16, 40, 0.9), rgba(20, 14, 50, 0.9));
+      border: 2px solid #00e5ff;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.55);
+    }
+    .zone-box.pip .zone-num {
+      border-color: #c084fc;
+      font-size: 16px;
+    }
+    .layout-pill {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(7, 14, 34, 0.92);
+      border: 1.5px solid #00e5ff;
+      color: #edf6ff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.4);
+      z-index: 10;
+    }
+    .identify-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(145deg, rgba(7, 14, 34, 0.95), rgba(18, 12, 48, 0.95));
+      border: 2px solid #00e5ff;
+      border-radius: 18px;
+      padding: 28px 46px;
+      text-align: center;
+      box-shadow: 0 0 48px rgba(0, 229, 255, 0.45), 0 0 80px rgba(139, 92, 246, 0.35);
+    }
+    .identify-badge {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #00e5ff;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .identify-name {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .identify-sub {
+      font-size: 15px;
+      color: #9dc0eb;
+    }
+  </style>
+</head>
+<body>
+  <div id="overlay-root"></div>
+  <script>
+    const { invoke } = window.__TAURI__.core;
+    const { listen } = window.__TAURI__.event;
+    const root = document.getElementById("overlay-root");
+
+    function renderPayload(p) {
+      root.innerHTML = "";
+      if (!p) return;
+
+      if (p.mode === "identify") {
+        root.innerHTML = `
+          <div class="identify-card">
+            <div class="identify-badge">POSEA MONITOR CONTROL CENTER</div>
+            <div class="identify-name">${p.monitor_name}</div>
+            <div class="identify-sub">${p.monitor_res} · ${p.layout_name}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const pill = document.createElement("div");
+      pill.className = "layout-pill";
+      pill.textContent = `${p.monitor_name} — ${p.layout_name}`;
+      root.appendChild(pill);
+
+      for (const z of p.zones || []) {
+        const box = document.createElement("div");
+        box.className = "zone-box" + (z.is_pip ? " pip" : "") + (p.active_zone === z.index ? " active" : "");
+        box.dataset.idx = String(z.index);
+        box.style.left = `calc(${z.x_pct}% + 6px)`;
+        box.style.top = `calc(${z.y_pct}% + 6px)`;
+        box.style.width = `calc(${z.w_pct}% - 12px)`;
+        box.style.height = `calc(${z.h_pct}% - 12px)`;
+        box.innerHTML = `<div class="zone-num">${z.is_pip ? "PIP" : z.index + 1}</div>`;
+        root.appendChild(box);
+      }
+    }
+
+    listen("overlay-render", (ev) => renderPayload(ev.payload));
+    listen("overlay-highlight", (ev) => {
+      const idx = ev.payload;
+      root.querySelectorAll(".zone-box").forEach((el) => {
+        el.classList.toggle("active", idx !== null && idx !== undefined && Number(el.dataset.idx) === Number(idx));
+      });
+    });
+    window.addEventListener("DOMContentLoaded", () => {
+      invoke("get_overlay_payload").then((p) => { if (p) renderPayload(p); }).catch(() => {});
+    });
+  </script>
+</body>
+</html>
