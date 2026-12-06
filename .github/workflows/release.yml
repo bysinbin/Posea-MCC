@@ -1,0 +1,81 @@
+name: Release Windows Binary
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build & Publish Windows x64
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run unit & safety tests
+        run: cargo test -- --skip live_probe_connected_monitors_read_only
+
+      - name: Build optimized release executable
+        run: cargo build --release
+
+      - name: Package release artifacts
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "v0.1.0" }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+
+          $exeSrc = "target\release\posea-monitor-control-center.exe"
+          $exeOut = "dist\Posea-Monitor-Control-Center-windows-x64.exe"
+          Copy-Item $exeSrc $exeOut
+
+          $stage = "dist\stage"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item $exeSrc "$stage\posea-monitor-control-center.exe"
+          Copy-Item "README.md" "$stage\README.md"
+          Copy-Item "LICENSE" "$stage\LICENSE"
+
+          $zipOut = "dist\Posea-MCC-$tag-windows-x64.zip"
+          Compress-Archive -Path "$stage\*" -DestinationPath $zipOut -Force
+          Remove-Item -Recurse -Force $stage
+
+          $hashes = @(
+            (Get-FileHash $exeOut -Algorithm SHA256),
+            (Get-FileHash $zipOut -Algorithm SHA256)
+          ) | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" }
+          $hashes | Out-File -Encoding ascii "dist\SHA256SUMS.txt"
+
+          Get-ChildItem dist | Format-Table Name, Length -AutoSize
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Posea Monitor Control Center ${{ github.ref_name }}"
+          generate_release_notes: true
+          body: |
+            ## Posea Monitor Control Center (${{ github.ref_name }})
+
+            LG monitörler için **Rust + Tauri v2** tabanlı donanım DDC/CI, Screen Split / PIP, 5:9 Ultrawide Dock ve Sistem Tepsisi uygulaması.
+
+            ### İndirme
+            - **`Posea-Monitor-Control-Center-windows-x64.exe`** — Kurulumsuz, doğrudan çalıştırılabilir tek `.exe`
+            - **`Posea-MCC-${{ github.ref_name }}-windows-x64.zip`** — `.exe` + `README.md` + `LICENSE` arşivi
+            - **`SHA256SUMS.txt`** — Dosya bütünlük doğrulama özetleri
+
+            ### Gereksinimler
+            - Windows 10 / 11 (Microsoft Edge WebView2 Runtime — Windows 11'de yerleşik)
+          files: |
+            dist/Posea-Monitor-Control-Center-windows-x64.exe
+            dist/Posea-MCC-*-windows-x64.zip
+            dist/SHA256SUMS.txt
