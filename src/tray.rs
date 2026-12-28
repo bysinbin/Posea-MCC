@@ -170,7 +170,7 @@ pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
                     let _ = win.set_focus();
                 }
             } else if id == "tray_exit" {
-                app.exit(0);
+                crate::clean_exit(app);
             } else if id == "tray_5_9" {
                 let app_clone = app.clone();
                 tauri::async_runtime::spawn(async move {

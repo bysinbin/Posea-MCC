@@ -249,6 +249,13 @@ html, body {
   transition: all 0.16s ease;
 }
 
+.win-btn svg,
+.icon-btn svg,
+.pill-59-btn span,
+.nav-tab span {
+  pointer-events: none;
+}
+
 .win-btn:hover {
   background: rgba(255, 255, 255, 0.09);
   color: #fff;

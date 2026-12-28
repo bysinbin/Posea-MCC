@@ -42,7 +42,7 @@ impl Default for AppConfig {
         Self {
             selected_monitor_id: None,
             active_splits: HashMap::new(),
-            minimize_to_tray: true,
+            minimize_to_tray: false,
             launch_on_startup: false,
             auto_arrange_on_split: true,
             drag_snap_enabled: true,

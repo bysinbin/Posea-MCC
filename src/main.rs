@@ -20,7 +20,7 @@ use split::{
 };
 use state::{AppConfig, AppPositionRule, AppState};
 use std::mem::{size_of, zeroed};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::thread;
 use std::time::Duration;
 use tauri::{
@@ -39,6 +39,25 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 
 static OVERLAY_FLASH_SEQ: AtomicU64 = AtomicU64::new(0);
+static IS_EXITING: AtomicBool = AtomicBool::new(false);
+
+pub fn clean_exit(app: &AppHandle) {
+    if IS_EXITING.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    for label in ["overlay", "dock", "main"] {
+        if let Some(w) = app.get_webview_window(label) {
+            let _ = w.hide();
+        }
+    }
+    let _ = app.remove_tray_by_id(tray::TRAY_ID);
+    app.exit(0);
+    // Safety net so lingering WebView2 COM controllers or detached threads never block process exit
+    thread::spawn(|| {
+        thread::sleep(Duration::from_millis(250));
+        std::process::exit(0);
+    });
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct PictureModeResult {
@@ -633,27 +652,38 @@ async fn apply_saved_app_positions(
 }
 
 #[tauri::command]
-fn window_minimize(app: AppHandle) {
-    if let Some(win) = app.get_webview_window("main") {
-        let _ = win.minimize();
-    }
-}
-
-#[tauri::command]
-fn window_close_action(app: AppHandle, state: State<'_, AppState>) {
-    let min_to_tray = state.config.lock().unwrap().minimize_to_tray;
-    if min_to_tray {
-        if let Some(win) = app.get_webview_window("main") {
-            let _ = win.hide();
+async fn window_minimize(app: AppHandle) {
+    let app_c = app.clone();
+    let _ = app.run_on_main_thread(move || {
+        if let Some(win) = app_c.get_webview_window("main") {
+            let _ = win.minimize();
         }
-    } else {
-        app.exit(0);
-    }
+    });
 }
 
 #[tauri::command]
-fn app_exit(app: AppHandle) {
-    app.exit(0);
+async fn window_close_action(app: AppHandle, state: State<'_, AppState>) -> Result<(), String> {
+    let min_to_tray = state
+        .config
+        .lock()
+        .map(|c| c.minimize_to_tray)
+        .unwrap_or(false);
+    if min_to_tray {
+        let app_c = app.clone();
+        let _ = app.run_on_main_thread(move || {
+            if let Some(win) = app_c.get_webview_window("main") {
+                let _ = win.hide();
+            }
+        });
+    } else {
+        clean_exit(&app);
+    }
+    Ok(())
+}
+
+#[tauri::command]
+async fn app_exit(app: AppHandle) {
+    clean_exit(&app);
 }
 
 fn spawn_drag_snap_watcher(app: AppHandle) {
@@ -963,6 +993,9 @@ fn main() {
             Ok(())
         })
         .on_window_event(|window, event| {
+            if IS_EXITING.load(Ordering::SeqCst) {
+                return;
+            }
             if window.label() == "main" {
                 if let WindowEvent::CloseRequested { api, .. } = event {
                     let min_to_tray = window
@@ -971,10 +1004,13 @@ fn main() {
                         .config
                         .lock()
                         .map(|c| c.minimize_to_tray)
-                        .unwrap_or(true);
+                        .unwrap_or(false);
                     if min_to_tray {
                         api.prevent_close();
                         let _ = window.hide();
+                    } else {
+                        api.prevent_close();
+                        clean_exit(window.app_handle());
                     }
                 }
             } else if window.label() == "dock" {

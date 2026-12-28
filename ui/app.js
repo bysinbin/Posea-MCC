@@ -723,8 +723,14 @@ function wireEvents() {
   });
 
   // Window controls
-  document.getElementById("btn-minimize").addEventListener("click", () => invoke("window_minimize"));
-  document.getElementById("btn-close").addEventListener("click", () => invoke("window_close_action"));
+  document.getElementById("btn-minimize").addEventListener("click", (e) => {
+    e.stopPropagation();
+    invoke("window_minimize").catch((err) => showToast(`Minimize failed: ${err}`));
+  });
+  document.getElementById("btn-close").addEventListener("click", (e) => {
+    e.stopPropagation();
+    invoke("window_close_action").catch((err) => showToast(`Close failed: ${err}`));
+  });
 
   // Header utility actions
   document.getElementById("btn-identify").addEventListener("click", async () => {
@@ -755,7 +761,9 @@ function wireEvents() {
   // Modal close buttons
   document.querySelectorAll(".modal-close").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.getElementById(btn.dataset.close).classList.add("hidden");
+      if (btn.dataset.close) {
+        document.getElementById(btn.dataset.close)?.classList.add("hidden");
+      }
     });
   });
 

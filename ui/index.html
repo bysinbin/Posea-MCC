@@ -156,35 +156,35 @@
 
     <!-- Top Header & Navigation Bar -->
     <header class="top-bar" data-tauri-drag-region>
-      <nav class="nav-tabs" aria-label="Main Tabs">
-        <button class="nav-tab active" data-tab="settings" id="tab-btn-settings">
+      <nav class="nav-tabs" aria-label="Main Tabs" data-tauri-drag-region="false">
+        <button type="button" class="nav-tab active" data-tab="settings" id="tab-btn-settings">
           <span>Screen Settings</span>
         </button>
-        <button class="nav-tab" data-tab="split" id="tab-btn-split">
+        <button type="button" class="nav-tab" data-tab="split" id="tab-btn-split">
           <span>Screen Split</span>
         </button>
-        <button class="nav-tab" data-tab="extra" id="tab-btn-extra">
+        <button type="button" class="nav-tab" data-tab="extra" id="tab-btn-extra">
           <span>Extra DDC</span>
         </button>
       </nav>
 
       <div class="header-spacer" data-tauri-drag-region></div>
 
-      <div class="header-actions">
+      <div class="header-actions" data-tauri-drag-region="false">
         <span class="hdr-badge hidden" id="hdr-badge" title="Windows HDR is ON — LG monitors lock Contrast/Black Stabilizer and may use chroma subsampling over HDMI 2.0. Press Win+Alt+B to toggle SDR.">HDR ON</span>
 
-        <button class="icon-btn" id="btn-identify" title="Identify Monitor">
+        <button type="button" class="icon-btn" id="btn-identify" title="Identify Monitor">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M5 3l14 7-6 2-2 6-6-15z" />
             <path d="M12 2v2M19 5l-1.5 1.5M21 12h-2" stroke-linecap="round" />
           </svg>
         </button>
 
-        <button class="pill-59-btn" id="btn-5-9" title="Run 5 : 9 mode">
+        <button type="button" class="pill-59-btn" id="btn-5-9" title="Run 5 : 9 mode">
           <span>5:9</span>
         </button>
 
-        <button class="icon-btn" id="btn-refresh" title="Sync from Monitor (DDC/CI)">
+        <button type="button" class="icon-btn" id="btn-refresh" title="Sync from Monitor (DDC/CI)">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 1 1-2.64-6.36" />
             <polyline points="21 3 21 9 15 9" />
@@ -193,25 +193,25 @@
 
         <span class="header-divider"></span>
 
-        <button class="icon-btn" id="btn-help" title="Help &amp; Shortcuts">
+        <button type="button" class="icon-btn" id="btn-help" title="Help &amp; Shortcuts">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
             <circle cx="12" cy="17.5" r="0.8" fill="currentColor" />
           </svg>
         </button>
 
-        <button class="icon-btn" id="btn-prefs" title="Settings &amp; VCP Diagnostics">
+        <button type="button" class="icon-btn" id="btn-prefs" title="Settings &amp; VCP Diagnostics">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3" />
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
         </button>
 
-        <div class="win-controls">
-          <button class="win-btn" id="btn-minimize" title="Minimize">
+        <div class="win-controls" data-tauri-drag-region="false">
+          <button type="button" class="win-btn" id="btn-minimize" title="Minimize">
             <svg viewBox="0 0 14 14" width="12" height="12"><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.5" /></svg>
           </button>
-          <button class="win-btn win-close" id="btn-close" title="Close">
+          <button type="button" class="win-btn win-close" id="btn-close" title="Close">
             <svg viewBox="0 0 14 14" width="12" height="12"><line x1="2.5" y1="2.5" x2="11.5" y2="11.5" stroke="currentColor" stroke-width="1.5" /><line x1="11.5" y1="2.5" x2="2.5" y2="11.5" stroke="currentColor" stroke-width="1.5" /></svg>
           </button>
         </div>
